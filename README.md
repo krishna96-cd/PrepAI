@@ -170,6 +170,19 @@ python main.py
 
 The backend will be available at `http://localhost:8000`
 
+#### Interview voice (speech-to-text) — second process on port 8001
+
+The **Start interview** flow uses live transcription over WebSocket at `ws://localhost:8001/stt`. That is **not** started by `main.py`. For listening/transcription to work, run this in a **second** terminal (with the same venv and `OPENAI_API_KEY` in `.env` if you use an OpenAI-based STT script):
+
+```bash
+cd backend
+python websocket_server_pcm.py
+```
+
+This serves the STT WebSocket on port **8001**. Optional: download the [Vosk English model](https://alphacephei.com/vosk/models) into `backend/vosk-model-en-us-0.22/` for local recognition; without it, the PCM server may fall back to simulated transcripts.
+
+So in practice you need **three** terminals: **API** (`python main.py`), **STT** (`python websocket_server_pcm.py`), and **frontend** (`npm start`).
+
 ### Frontend Setup
 
 1. Navigate to the frontend directory:

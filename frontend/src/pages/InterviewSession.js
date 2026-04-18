@@ -517,6 +517,16 @@ const InterviewSession = () => {
         </div>
       </div>
 
+      {sessionActive && !connected && (
+        <div className="mx-6 mt-3 rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">
+          <strong>Speech-to-text is not connected.</strong> The interview page uses a separate WebSocket server on port <strong>8001</strong>. With your backend venv activated, open another terminal and run:
+          <code className="mt-2 block rounded border border-amber-200 bg-white p-2 font-mono text-xs">
+            {`cd backend && python websocket_server_pcm.py`}
+          </code>
+          Keep that process running while you use the interview. The main API (<code className="rounded bg-amber-100 px-1">python main.py</code> on port 8000) does not start this service.
+        </div>
+      )}
+
       {/* Main Content */}
       <div className="flex h-[calc(100vh-80px)]">
         {/* Left Panel - Live Transcription */}

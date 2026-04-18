@@ -23,6 +23,9 @@ interview_prep.db
 backend/uploads/
 uploads/
 
+# Accidental nested clone / copy of the repo
+backend/PrepAI/
+
 # ===========================================
 # Python
 # ===========================================
